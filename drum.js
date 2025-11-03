@@ -128,14 +128,31 @@ body.appendChild(editPanel);
 let currentEditingKey = null;
 let currentKeyLabel = null;
 
+const layoutMap = {
+  'ф': 'A', 'и': 'B', 'с': 'C', 'в': 'D', 'у': 'E', 'а': 'F', 'п': 'G', 'р': 'H',
+  'ш': 'I', 'о': 'J', 'л': 'K', 'д': 'L', 'ь': 'M', 'т': 'N', 'щ': 'O', 'з': 'P',
+  'й': 'Q', 'к': 'R', 'ы': 'S', 'е': 'T', 'г': 'U', 'м': 'V', 'ц': 'W', 'ч': 'X',
+  'н': 'Y', 'я': 'Z'
+};
+// Change russian letters on latin
+function toEnglishUpper(char) {
+  const lower = char.toLowerCase();
+  if (layoutMap[lower]) {
+    return layoutMap[lower]; 
+  }
+  return lower.toUpperCase(); 
+}
+
 // Input validation for sequence
 sequenceInput.addEventListener('input', () => {
+  
   const validKeys = Object.keys(keyMap).join('');
-  let value = sequenceInput.value.toUpperCase();
+  let value = sequenceInput.value;
   let filtered = '';
   for (let char of value) {
-    if (validKeys.includes(char)) {
-      filtered += char;
+    const eng = toEnglishUpper(char);
+    if (validKeys.includes(eng)) {
+      filtered += eng;
     }
   }
   if (filtered.length > drums.length * 2) {
@@ -246,7 +263,7 @@ function playSound(originalKey, element, callback) {
 function openEditPanel(key, keyLabelEl) {
   currentEditingKey = key;
   currentKeyLabel = keyLabelEl;
-  editTitle.textContent = `Edit key for ${drumElements[key]}.name`;
+  editTitle.textContent = `Edit key for ${drumElements[key].name}`;
   editInput.value = key;
   editInput.focus();
   editInput.select();
@@ -272,7 +289,7 @@ function confirmEdit() {
     alert(`Key ${newKey} is already assigned to another sound.`);
     closeEditPanel();
     return;
-  }
+  } 
 
   const oldKey = currentEditingKey;
 
