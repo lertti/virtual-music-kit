@@ -83,3 +83,40 @@
     .edit-btn:hover {
       background: rgba(65, 245, 152, 0.6);
     }
+
+
+    .edit-panel {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.9);
+      padding: 1.5rem;
+      border-radius: 12px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      z-index: 1000;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    }
+
+    .edit-panel.active {
+      display: flex;
+    }
+
+    .edit-panel input {
+      padding: 0.6rem;
+      font-size: 1.2rem;
+      width: 60px;
+      text-align: center;
+      text-transform: uppercase;
+      border: 2px solid #ffcc00;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .edit-panel p {
+      margin: 0;
+      font-size: 1rem;
+    }

@@ -53,4 +53,78 @@ drums.forEach((drum, index) => {
   };
 
   keyMap[drum.key.toUpperCase()] = drum.key;
+
+  editBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openEditPanel(drum.key, keyLabel);
+  });
+
+});
+
+// Edit panel
+//   let currentEditingKey = null;
+//   let currentKeyLabel = null;
+
+const editPanel = document.createElement('div');
+editPanel.className = 'edit-panel';
+
+const editTitle = document.createElement('p');
+editTitle.textContent = 'Press new key:';
+
+const editInput = document.createElement('input');
+editInput.type = 'text';
+editInput.maxLength = 1;
+
+editPanel.appendChild(editTitle);
+editPanel.appendChild(editInput);
+body.appendChild(editPanel);
+
+// let activeKey = null;
+// document.addEventListener('keydown', (e) => {
+//   if (editPanel.classList.contains('active')) {
+//     if (e.key === 'Enter') {
+//         confirmEdit();
+//     } else if (e.key === 'Escape') {
+//         closeEditPanel();
+//     } else if (/^[a-zA-Z]$/.test(e.key)) {
+//         editInput.value = e.key.toUpperCase();
+//     }
+//   } return;
+//  });
+
+  function openEditPanel(key, keyLabelEl) {
+    currentEditingKey = key;
+    currentKeyLabel = keyLabelEl;
+    editTitle.textContent = `Edit key for ${drumElements[key]}.name`;
+    editInput.value = key;
+    editInput.focus();
+    editInput.select();
+    editPanel.classList.add('active');
+}
+
+function closeEditPanel() {
+    editPanel.classList.remove('active');
+    currentEditingKey = null;
+    currentKeyLabel = null;
+    editInput.value = '';
+}
+
+function confirmEdit() {
+
+}
+
+editInput.addEventListener('click', (e) => {
+  if (e.key === 'Enter') {
+    confirmEdit();
+  } else if (e.key === 'Escape') {
+    closeEditPanel();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (editPanel.classList.contains('active') && 
+      !editPanel.contains(e.target) &&
+      !e.target.classList.contains('edit-btn')) {
+    closeEditPanel();
+  }
 });
