@@ -1,210 +1,231 @@
 * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      user-select: none;
-    }
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
 
-    body {
-      font-family: 'Arial', sans-serif;
-      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 2rem 1rem;
-      color: white;
-    }
+body {
+  font-family: "Arial", sans-serif;
+  background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  color: white;
+}
 
-    h1 {
-      margin-bottom: 1.5rem;
-      font-size: 2.5rem;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-    }
+h1 {
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
 
-    .drum-kit {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.5rem;
-      max-width: 1000px;
-      margin-bottom: 2rem;
-    }
+.drum-kit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin-bottom: 2rem;
+}
 
-    .drum {
-      position: relative;
-      width: 120px;
-      height: 120px;
-      background: #333;
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.1s ease;
-      box-shadow: 0 8px 15px rgba(0,0,0,0.4);
-      border: 6px solid #555;
-    }
+.drum {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  background: #333;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+  border: 6px solid #555;
+}
 
-    .drum:hover {
-      transform: scale(1.05);
-      box-shadow: 0 12px 20px rgba(0,0,0,0.5);
-      border-color: #ffcc00;
-    }
+.drum:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.5);
+  border-color: #ffcc00;
+}
 
-    .drum.active {
-      transform: scale(0.95);
-      background: #ffcc00;
-      color: #000;
-      border-color: #fff;
-      box-shadow: 0 0 20px rgba(255,204,0,0.8);
-    }
+.drum.active {
+  transform: scale(0.95);
+  background: #ffcc00;
+  color: #000;
+  border-color: #fff;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+}
 
-    .drum-label {
-      font-weight: bold;
-      font-size: 1.8rem;
-      margin-bottom: 0.7rem;
-    }
+.drum-label {
+  font-weight: bold;
+  font-size: 1.8rem;
+  margin-bottom: 0.7rem;
+}
 
-    .key-label {
-      font-size: 1.4rem;
-      font-weight: bold;
-    }
+.key-label {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
 
-    .edit-btn {
-      position: absolute;
-      top: 65px;
-      left: -5px;
-      width: 35px;
-      height: 35px;
-      background: rgba(255,255,255,0.3);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
+.edit-btn {
+  position: absolute;
+  top: 65px;
+  left: -5px;
+  width: 35px;
+  height: 35px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
 
-    .edit-btn:hover {
-      background: rgba(65, 245, 152, 0.6);
-    }
+.edit-btn:hover {
+  background: rgba(65, 245, 152, 0.6);
+}
 
-     .controls {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      width: 100%;
-      max-width: 600px;
-    }
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 600px;
+}
 
-    .sequence-input {
-      width: 100%;
-      padding: 0.8rem 1rem;
-      font-size: 1.2rem;
-      border: none;
-      border-radius: 8px;
-      outline: none;
-      text-transform: uppercase;
-      text-align: center;
-    }
+.sequence-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  text-transform: uppercase;
+  text-align: center;
+}
 
-    .sequence-input:disabled {
-      background: #666;
-      color: #aaa;
-      cursor: not-allowed;
-    }
+.sequence-input:disabled {
+  background: #666;
+  color: #aaa;
+  cursor: not-allowed;
+}
 
-    .play-btn {
-      padding: 0.8rem 2rem;
-      font-size: 1.2rem;
-      font-weight: bold;
-      background: #ffcc00;
-      color: #000;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+.play-btn {
+  padding: 0.8rem 2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background: #ffcc00;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
 
-    .play-btn:hover:not(:disabled) {
-      background: #ffd633;
-      transform: translateY(-2px);
-    }
+.play-btn:hover:not(:disabled) {
+  background: #ffd633;
+  transform: translateY(-2px);
+}
 
-    .play-btn:disabled {
-      background: #999;
-      color: #ccc;
-      cursor: not-allowed;
-      transform: none;
-    }
+.play-btn:disabled {
+  background: #999;
+  color: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
 
+.edit-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.9);
+  padding: 1.5rem;
+  border-radius: 12px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1000;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+}
 
-    .edit-panel {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(0,0,0,0.9);
-      padding: 1.5rem;
-      border-radius: 12px;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 1rem;
-      z-index: 1000;
-      box-shadow: 0 0 30px rgba(0,0,0,0.7);
-    }
+.edit-panel.active {
+  display: flex;
+}
 
-    .edit-panel.active {
-      display: flex;
-    }
+.edit-panel input {
+  padding: 0.6rem;
+  font-size: 1.2rem;
+  width: 60px;
+  text-align: center;
+  text-transform: uppercase;
+  border: 2px solid #ffcc00;
+  border-radius: 6px;
+  outline: none;
+}
 
-    .edit-panel input {
-      padding: 0.6rem;
-      font-size: 1.2rem;
-      width: 60px;
-      text-align: center;
-      text-transform: uppercase;
-      border: 2px solid #ffcc00;
-      border-radius: 6px;
-      outline: none;
-    }
+.edit-panel p {
+  margin: 0;
+  font-size: 1rem;
+}
 
-    .edit-panel p {
-      margin: 0;
-      font-size: 1rem;
-    }
+@media (min-width: 1440px) {
+  .drum {
+    width: 120px;
+    height: 120px;
+  }
+  .drum-label {
+    font-size: 2rem;
+  }
+  .key-label {
+    font-size: 1.5rem;
+  }
+}
 
-    @media (min-width: 1440px) {
-      .drum {
-        width: 120px;
-        height: 120px;
-      }
-      .drum-label { font-size: 2rem; }
-      .key-label { font-size: 1.5rem; }
-    }
+@media (min-width: 768px) and (max-width: 1440px) {
+  .drum {
+    width: 90px;
+    height: 90px;
+  }
+  .drum-label {
+    font-size: 1.4rem;
+  }
+  .key-label {
+    font-size: 1.1rem;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+}
 
-    @media (min-width: 768px) and (max-width: 1440px) {
-      .drum {
-        width: 90px;
-        height: 90px;
-      }
-      .drum-label { font-size: 1.4rem; }
-      .key-label { font-size: 1.1rem; }
-      h1 { font-size: 2rem; }
-    }
-
-    @media (min-width: 360px) and (max-width: 768px) {
-      .drum {
-        width: 70px;
-        height: 70px;
-      }
-      .drum-label { font-size: 1.1rem; }
-      .key-label { font-size: 0.9rem; }
-      .edit-btn { top: 55%; left: -10%; width: 25px; height: 25px; font-size: 0.8rem; }     
-      h1 { font-size: 1.7rem; }
-    }
+@media (min-width: 360px) and (max-width: 768px) {
+  .drum {
+    width: 70px;
+    height: 70px;
+  }
+  .drum-label {
+    font-size: 1.1rem;
+  }
+  .key-label {
+    font-size: 0.9rem;
+  }
+  .edit-btn {
+    top: 55%;
+    left: -10%;
+    width: 25px;
+    height: 25px;
+    font-size: 0.8rem;
+  }
+  h1 {
+    font-size: 1.7rem;
+  }
+}
