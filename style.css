@@ -92,6 +92,56 @@
       background: rgba(65, 245, 152, 0.6);
     }
 
+     .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .sequence-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .sequence-input:disabled {
+      background: #666;
+      color: #aaa;
+      cursor: not-allowed;
+    }
+
+    .play-btn {
+      padding: 0.8rem 2rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      background: #ffcc00;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .play-btn:hover:not(:disabled) {
+      background: #ffd633;
+      transform: translateY(-2px);
+    }
+
+    .play-btn:disabled {
+      background: #999;
+      color: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
 
     .edit-panel {
       position: fixed;

@@ -66,11 +66,18 @@ drums.forEach((drum, index) => {
   keyMap[drum.key.toLowerCase()] = drum.key;
   keyMap[drum.key.toUpperCase()] = drum.key;
 
-// Load sound
+  // Load sound
   const audio = new Audio(drum.sound);
   audio.preload = 'auto';
   sounds[drum.key].audio = audio;
   sounds[drum.key].element = drumDiv;
+
+  // Preload all sounds
+  window.addEventListener('load', () => {
+    Object.values(sounds).forEach(s => {
+      s.audio.load();
+    });
+  });
 
 // Click handler
   drumDiv.addEventListener('mousedown', () => playSound(drum.key, drumDiv));
@@ -84,6 +91,24 @@ drums.forEach((drum, index) => {
     openEditPanel(drum.key, keyLabel);
   });
 });
+
+// Controls
+const controls = document.createElement('div');
+controls.className = 'controls';
+
+const sequenceInput = document.createElement('input');
+sequenceInput.type = 'text';
+sequenceInput.className = 'sequence-input';
+sequenceInput.placeholder = 'TYPE SEQUENCE (for example: ASDFGHJ)';
+sequenceInput.maxLength = drums.length * 2;
+
+const playBtn = document.createElement('button');
+playBtn.className = 'play-btn';
+playBtn.textContent = 'PLAY SEQUENCE';
+
+controls.appendChild(sequenceInput);
+controls.appendChild(playBtn);
+body.appendChild(controls);
 
 // Edit panel
 const editPanel = document.createElement('div');
@@ -103,6 +128,54 @@ body.appendChild(editPanel);
 let currentEditingKey = null;
 let currentKeyLabel = null;
 
+// Input validation for sequence
+sequenceInput.addEventListener('input', () => {
+  const validKeys = Object.keys(keyMap).join('');
+  let value = sequenceInput.value.toUpperCase();
+  let filtered = '';
+  for (let char of value) {
+    if (validKeys.includes(char)) {
+      filtered += char;
+    }
+  }
+  if (filtered.length > drums.length * 2) {
+    filtered = filtered.slice(0, drums.length * 2);
+  }
+  sequenceInput.value = filtered;
+});
+
+// Play button
+playBtn.addEventListener('click', () => {
+  const sequence = sequenceInput.value.toUpperCase().trim();
+  if (!sequence) return;
+
+  // Disable interactions
+  disableInteractions(true);
+
+  let index = 0;
+  const delay = 500; // ms between notes
+
+  const playNext = () => {
+    if (index >= sequence.length) {
+      disableInteractions(false);
+      return;
+    }
+
+    const key = sequence[index];
+    const originalKey = keyMap[key];
+    if (originalKey && sounds[originalKey]) {
+      const drumEl = drumElements[originalKey].element;
+      playSound(originalKey, drumEl, () => {
+        setTimeout(playNext, delay);
+      });
+    } else {
+      setTimeout(playNext, delay);
+    }
+    index++;
+  };
+
+  playNext();
+});
 
 //--------Keyboard handling--------
 let activeKey = null;
@@ -237,6 +310,18 @@ editInput.addEventListener('click', (e) => {
   }
 });
 
+// Disable interactions
+function disableInteractions(disabled) {
+  sequenceInput.disabled = disabled;
+  playBtn.disabled = disabled;
+  document.querySelectorAll('.drum').forEach(d => {
+    d.style.pointerEvents = disabled ? 'none' : 'auto';
+  });
+  if (!disabled) {
+    sequenceInput.focus();
+  }
+}
+
 // Close edit panel on click outside
 document.addEventListener('click', (e) => {
   if (editPanel.classList.contains('active') && 
@@ -244,11 +329,4 @@ document.addEventListener('click', (e) => {
       !e.target.classList.contains('edit-btn')) {
     closeEditPanel();
   }
-});
-
-// Preload all sounds
-window.addEventListener('load', () => {
-  Object.values(sounds).forEach(s => {
-    s.audio.load();
-  });
 });
