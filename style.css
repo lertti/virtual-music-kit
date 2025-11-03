@@ -51,7 +51,15 @@
       transform: scale(1.05);
       box-shadow: 0 12px 20px rgba(0,0,0,0.5);
       border-color: #ffcc00;
-    }   
+    }
+
+    .drum.active {
+      transform: scale(0.95);
+      background: #ffcc00;
+      color: #000;
+      border-color: #fff;
+      box-shadow: 0 0 20px rgba(255,204,0,0.8);
+    }
 
     .drum-label {
       font-weight: bold;
