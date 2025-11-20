@@ -8,9 +8,6 @@ const drums = [
   { name: "Clap", key: "J", sound: "audio/clap.mp3", color: "#9b59b6" },
 ];
 
-// Create audio context
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
 // Preload sounds
 const sounds = {};
 drums.forEach((d) => {
@@ -191,7 +188,7 @@ playBtn.addEventListener("click", () => {
   disableInteractions(true);
 
   let index = 0;
-  const delay = 500; // ms between notes
+  // const delay = 2000; 
 
   const playNext = () => {
     if (index >= sequence.length) {
@@ -204,10 +201,8 @@ playBtn.addEventListener("click", () => {
     if (originalKey && sounds[originalKey]) {
       const drumEl = drumElements[originalKey].element;
       playSound(originalKey, drumEl, () => {
-        setTimeout(playNext, delay);
+        setTimeout(playNext, 2000);
       });
-    } else {
-      setTimeout(playNext, delay);
     }
     index++;
   };
@@ -278,7 +273,7 @@ function playSound(originalKey, element, callback) {
   setTimeout(() => {
     element.classList.remove("active");
     if (callback) callback();
-  }, 800);
+  }, 5000);
 }
 
 function openEditPanel(key, keyLabelEl) {
@@ -292,14 +287,14 @@ function openEditPanel(key, keyLabelEl) {
 }
 
 function closeEditPanel() {
-  editPanel.classList.remove("active");
+  editPanel.classList.remove("active");  
   currentEditingKey = null;
   currentKeyLabel = null;
   editInput.value = "";
 }
 
 function confirmEdit() {
-  const newKey = editInput.value.toUpperCase();
+  let newKey = editInput.value.toUpperCase();
   if (!/^[A-Z]$/.test(newKey)) {
     newKey = newKey.replace();
     closeEditPanel();
@@ -335,7 +330,6 @@ function confirmEdit() {
   // Update sounds mapping
   sounds[newKey] = sounds[oldKey];
   sounds[newKey].element = drumElements[newKey].element;
-  delete sounds[oldKey];
 
   closeEditPanel();
 }
